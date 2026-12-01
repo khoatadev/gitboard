@@ -1,5 +1,7 @@
 # gitboard
 
+**English** · [Tiếng Việt](README.vi.md)
+
 A fast terminal dashboard for monitoring local Git repositories — spot uncommitted changes, unpushed commits, diverged branches, stashes, and special Git states at a glance.
 
 ```text
