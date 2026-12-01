@@ -306,3 +306,31 @@ func compareName(a, b RepoStatus) bool {
 	}
 	return a.Path < b.Path
 }
+
+// FormatRelativeTime formats t as a concise human-readable duration relative to now.
+func FormatRelativeTime(t, now time.Time) string {
+	if t.IsZero() {
+		return "-"
+	}
+	d := now.Sub(t)
+	if d < 0 {
+		d = 0
+	}
+	switch {
+	case d < time.Minute:
+		return "just now"
+	case d < time.Hour:
+		return fmt.Sprintf("%dm ago", int(d.Minutes()))
+	case d < 24*time.Hour:
+		return fmt.Sprintf("%dh ago", int(d.Hours()))
+	case d < 14*24*time.Hour:
+		return fmt.Sprintf("%dd ago", int(d.Hours()/24))
+	case d < 60*24*time.Hour:
+		return fmt.Sprintf("%dw ago", int(d.Hours()/(24*7)))
+	default:
+		if t.Year() == now.Year() {
+			return t.Format("Jan 2")
+		}
+		return t.Format("2006-01-02")
+	}
+}

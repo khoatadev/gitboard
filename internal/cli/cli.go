@@ -12,6 +12,7 @@ import (
 	"github.com/khoatadev/gitboard/internal/config"
 	"github.com/khoatadev/gitboard/internal/git"
 	"github.com/khoatadev/gitboard/internal/scanner"
+	"github.com/khoatadev/gitboard/internal/tui"
 )
 
 // Version is overridden at build time via -ldflags.
@@ -33,8 +34,20 @@ type TUIOptions struct {
 // TUILauncher starts the interactive TUI dashboard.
 type TUILauncher func(ctx context.Context, opts TUIOptions) error
 
-// DefaultTUILauncher is wired to the Bubble Tea dashboard when available.
-var DefaultTUILauncher TUILauncher
+// DefaultTUILauncher launches the Bubble Tea interactive dashboard.
+var DefaultTUILauncher TUILauncher = func(ctx context.Context, opts TUIOptions) error {
+	return tui.Run(ctx, tui.Options{
+		Roots:      opts.Roots,
+		Repos:      opts.Repos,
+		MaxDepth:   opts.MaxDepth,
+		Ignore:     opts.Ignore,
+		Fetch:      opts.Fetch,
+		Filter:     opts.Filter,
+		Sort:       opts.Sort,
+		ConfigPath: opts.ConfigPath,
+		Version:    opts.Version,
+	})
+}
 
 // Run executes gitboard using DefaultTUILauncher for interactive mode and returns an exit code.
 func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
