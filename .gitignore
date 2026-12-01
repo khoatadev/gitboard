@@ -1,0 +1,19 @@
+# Compiled binaries
+/gitboard
+/gitboard.exe
+/bin/
+/dist/
+
+# Test coverage & profiling
+*.out
+coverage.*
+*.test
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
